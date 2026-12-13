@@ -1464,7 +1464,7 @@ private slots:
         QVERIFY(QFileInfo(home.filePath("install")).isDir());
     }
 
-    void fileMenuDrawsNoLinesTogetherInTheTrash()
+    void fileMenuDrawsNoLinesTogetherInTheTrashAndNoTemplatesInRecents()
     {
         QTemporaryDir data, home;
         const auto restore = dataHomeAt(data.path());
@@ -1518,6 +1518,10 @@ private slots:
             QVERIFY2(shown.endsWith("Copy Path - Delete…") && !shown.contains("- -"), qPrintable(shown));
             QVERIFY2(!shown.contains("Open Terminal Here"), qPrintable(shown));
         }
+        QVariant recentEntries;
+        QMetaObject::invokeMethod(window.get(), "entries", Q_RETURN_ARG(QVariant, recentEntries),
+                                  Q_ARG(QVariant, QVariant()), Q_ARG(QVariant, QString("recent:")));
+        QVERIFY2(!recentEntries.toString().contains("New Document"), qPrintable(recentEntries.toString()));
     }
 
     void fileMenuPutsPluginActionsBeforeShare()

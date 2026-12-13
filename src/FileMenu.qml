@@ -78,7 +78,7 @@ FolioMenu {
                    : (backend.details.path === target.path && backend.details.mime)
                      || target.mime || (forFolder ? "inode/directory" : "application/octet-stream")
         apps = canOpenWith ? fileOps.appsFor(target.path, targetMime) : []
-        documentTemplates = !forItem && forFiles && !trashView ? fileOps.templates() : []
+        documentTemplates = !forItem && forFiles && !trashView && folder.startsWith("/") ? fileOps.templates() : []
         forSelection = forItem && folder === backend.path && backend.folder.selectedCount > 1
                        && backend.folder.isSelected(backend.folder.indexOfPath(target.path))
         paths = !forItem ? [] : forSelection ? backend.folder.selectedPaths() : [target.path]
